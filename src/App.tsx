@@ -171,7 +171,7 @@ export default function App() {
       <main>
       {/* Hero Section */}
       <Section className="!pt-4 md:!pt-12 !pb-10 md:!pb-16 text-center max-w-4xl mx-auto bg-transparent">
-        <h1 className="text-4xl md:text-7xl font-bold text-gray-900 mb-3 md:mb-4 leading-tight tracking-tight px-2">
+        <h1 className="text-[39px] md:text-[76px] font-[750] text-gray-900 mb-3 md:mb-4 leading-tight tracking-tight px-2">
           Todos os Filmes dos Trapalhões em um só lugar!
         </h1>
         <p className="text-sm md:text-xl text-slate-500 mb-4 md:mb-8 max-w-3xl mx-auto font-normal leading-relaxed">
@@ -190,7 +190,7 @@ export default function App() {
           />
         </div>
         <div>
-          <Button onClick={() => document.getElementById('offer-section')?.scrollIntoView({ behavior: 'smooth' })} className="whitespace-nowrap">
+          <Button onClick={() => document.getElementById('offer-section')?.scrollIntoView({ behavior: 'smooth' })} className="min-h-16 w-full max-w-md text-lg md:min-h-[72px] md:text-xl">
             QUERO MEU ACESSO AGORA
           </Button>
         </div>
@@ -283,7 +283,7 @@ export default function App() {
               </div>
               <div className="mt-2.5 flex items-center justify-center gap-2">
                 <span className="text-red-600 line-through font-semibold text-base">R$ 33</span>
-                <span className="text-green-800 font-extrabold text-lg uppercase tracking-wide">GRÁTIS</span>
+                <span className="text-emerald-700 font-extrabold text-lg uppercase tracking-wide">GRÁTIS</span>
               </div>
             </div>
 
@@ -305,7 +305,7 @@ export default function App() {
               </div>
               <div className="mt-2.5 flex items-center justify-center gap-2">
                 <span className="text-red-600 line-through font-semibold text-base">R$ 27</span>
-                <span className="text-green-800 font-extrabold text-lg uppercase tracking-wide">GRÁTIS</span>
+                <span className="text-emerald-700 font-extrabold text-lg uppercase tracking-wide">GRÁTIS</span>
               </div>
             </div>
           </div>
