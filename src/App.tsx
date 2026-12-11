@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { 
   SquarePlay, 
   MicVocal, 
@@ -20,7 +20,6 @@ import {
   Smile,
   Layout
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
 
 // --- Components ---
 
@@ -70,6 +69,7 @@ const AccordionItem: React.FC<AccordionItemProps> = ({ question, answer }) => {
     <div className="bg-gray-50 rounded-2xl border border-gray-200 shadow-sm mb-4 overflow-hidden transition-all duration-300 hover:border-gray-300">
       <button 
         className="w-full p-4 md:p-6 flex items-center justify-between text-left transition-colors group focus:outline-none"
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
       >
         <span className="text-base md:text-lg font-bold text-gray-900 group-hover:text-blue-600 transition-colors pr-4">
@@ -79,23 +79,15 @@ const AccordionItem: React.FC<AccordionItemProps> = ({ question, answer }) => {
           <ChevronDown size={20} />
         </div>
       </button>
-      <AnimatePresence>
         {isOpen && (
-          <motion.div 
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden"
-          >
+          <div className="overflow-hidden animate-reveal">
             <div className="px-4 md:px-6 pb-4 md:pb-6">
               <p className="text-sm md:text-base text-gray-600 font-normal leading-relaxed">
                 {answer}
               </p>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </div>
   );
 };
@@ -104,6 +96,23 @@ const AccordionItem: React.FC<AccordionItemProps> = ({ question, answer }) => {
 
 export default function App() {
   const [showPopup, setShowPopup] = useState(false);
+  const [showPosters, setShowPosters] = useState(false);
+  const posterSection = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = posterSection.current;
+    if (!section || !('IntersectionObserver' in window)) {
+      setShowPosters(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setShowPosters(true);
+      observer.disconnect();
+    }, { rootMargin: '240px' });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   const getTodayDate = () => {
     const today = new Date();
@@ -159,6 +168,7 @@ export default function App() {
         </p>
       </div>
 
+      <main>
       {/* Hero Section */}
       <Section className="pt-6 md:pt-12 pb-12 md:pb-16 text-center max-w-4xl mx-auto bg-transparent">
         <h1 className="text-4xl md:text-7xl font-bold text-gray-900 mb-4 leading-tight tracking-tight px-2">
@@ -173,7 +183,10 @@ export default function App() {
             className="w-full h-auto object-contain"
             width={1600}
             height={1200} 
-            src="/mockup-trapalhoes-tv.webp" 
+            fetchPriority="high"
+            srcSet="/mockup-trapalhoes-tv-480.avif 480w, /mockup-trapalhoes-tv-720.avif 720w, /mockup-trapalhoes-tv-960.avif 960w"
+            sizes="(min-width: 768px) 672px, calc(100vw - 32px)"
+            src="/mockup-trapalhoes-tv-720.avif" 
           />
         </div>
         <div>
@@ -215,24 +228,25 @@ export default function App() {
       </Section>
 
       {/* Preview Carousel (Marquee) */}
-      <section id="preview-carousel" className="py-20 overflow-hidden w-full bg-white">
+      <section ref={posterSection} id="preview-carousel" className="py-20 overflow-hidden w-full bg-white">
         <div className="w-full mx-auto">
           <h2 className="text-2xl md:text-4xl font-bold mb-12 text-center text-gray-900 px-6">
             Alguns filmes que você vai encontrar
           </h2>
           <div className="relative w-full flex overflow-hidden group">
-            <div className="flex animate-marquee whitespace-nowrap py-4">
+            <div className={`flex whitespace-nowrap py-4 ${showPosters ? 'animate-marquee' : ''}`}>
               {marqueeList.map(({ src, title }, idx) => (
                 <div key={idx} className="flex-shrink-0 w-[220px] md:w-[350px] mx-2 md:mx-4 animate-fadeIn">
                   <div className="relative aspect-[9/16] rounded-xl md:rounded-2xl overflow-hidden shadow-md border border-gray-200">
-                    <img 
+                    {showPosters && <img
                       alt={title} 
                       className="w-full h-full object-cover" 
                       referrerPolicy="no-referrer" 
-                      loading="lazy" 
+                      loading="lazy"
+                      fetchPriority="low"
                       decoding="async" 
-                      src={src} 
-                    />
+                      src={src}
+                    />}
                   </div>
                 </div>
               ))}
@@ -257,8 +271,10 @@ export default function App() {
                   src="/mockup-bonus-trapalhoes.webp"
                   alt="Bônus As Aventuras dos Trapalhões"
                   className="w-full h-full object-cover"
-                  width={1200}
-                  height={1200}
+                  loading="lazy"
+                  decoding="async"
+                  width={400}
+                  height={400}
                 />
               </div>
               <div className="flex flex-col space-y-1 p-0 mb-1 flex-grow justify-center">
@@ -267,7 +283,7 @@ export default function App() {
               </div>
               <div className="mt-2.5 flex items-center justify-center gap-2">
                 <span className="text-red-600 line-through font-semibold text-base">R$ 33</span>
-                <span className="text-green-600 font-extrabold text-lg uppercase tracking-wide">GRÁTIS</span>
+                <span className="text-green-800 font-extrabold text-lg uppercase tracking-wide">GRÁTIS</span>
               </div>
             </div>
 
@@ -277,8 +293,10 @@ export default function App() {
                   src="/mockup-bonus-rambo.webp"
                   alt="Bônus Coleção Rambo"
                   className="w-full h-full object-cover"
-                  width={1200}
-                  height={1200}
+                  loading="lazy"
+                  decoding="async"
+                  width={400}
+                  height={400}
                 />
               </div>
               <div className="flex flex-col space-y-1 p-0 mb-1 flex-grow justify-center">
@@ -287,7 +305,7 @@ export default function App() {
               </div>
               <div className="mt-2.5 flex items-center justify-center gap-2">
                 <span className="text-red-600 line-through font-semibold text-base">R$ 27</span>
-                <span className="text-green-600 font-extrabold text-lg uppercase tracking-wide">GRÁTIS</span>
+                <span className="text-green-800 font-extrabold text-lg uppercase tracking-wide">GRÁTIS</span>
               </div>
             </div>
           </div>
@@ -341,15 +359,11 @@ export default function App() {
                 ))}
               </ul>
               </div>
-              <motion.div
-                animate={{ scale: [1, 1.025, 1] }}
-                transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
-                className="w-full"
-              >
+              <div className="w-full animate-buy-pulse">
                 <Button onClick={handleBasicBuy} className="w-full min-h-[64px] py-5 uppercase font-extrabold text-lg md:min-h-[72px] md:text-xl">
                   COMPRAR AGORA
                 </Button>
-              </motion.div>
+              </div>
             </div>
 
             {/* Complete Plan */}
@@ -397,22 +411,18 @@ export default function App() {
                     { title: "Todos os Filmes da Coleção Rambo", image: "/mockup-bonus-rambo.webp" },
                   ].map(({ title, image }) => (
                     <li key={title} className="overflow-hidden rounded-xl border border-blue-100 bg-white">
-                      <img src={image} alt="" loading="lazy" referrerPolicy="no-referrer" width={1200} height={1200} className="aspect-square w-full object-cover" />
+                      <img src={image} alt="" loading="lazy" decoding="async" width={400} height={400} className="aspect-square w-full object-cover" />
                       <p className="break-words px-1.5 py-2.5 text-center text-xs font-bold leading-snug">{title}</p>
                     </li>
                   ))}
                 </ul>
               </section>
               </div>
-              <motion.div
-                animate={{ scale: [1, 1.025, 1] }}
-                transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
-                className="w-full"
-              >
+              <div className="w-full animate-buy-pulse">
                 <Button className="w-full min-h-[64px] py-5 uppercase font-extrabold text-lg md:min-h-[72px] md:text-xl">
                   COMPRAR AGORA
                 </Button>
-              </motion.div>
+              </div>
             </div>
           </div>
         </div>
@@ -447,25 +457,18 @@ export default function App() {
         </div>
       </Section>
 
+      </main>
+
       {/* Footer */}
       <footer id="footer" className="py-10 px-6 border-t border-gray-200 text-center text-gray-500 text-sm bg-gray-50">
         <p>© 2026 Trapalhões Flix. Todos os direitos reservados.</p>
       </footer>
 
       {/* Popup Modal */}
-      <AnimatePresence>
         {showPopup && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/80 backdrop-blur-sm"
+          <div className="animate-reveal fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/80 backdrop-blur-sm"
           >
-            <motion.div 
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-white border border-gray-200 rounded-2xl w-full max-w-md p-5 md:p-8 relative shadow-2xl"
+            <div role="dialog" aria-modal="true" aria-labelledby="special-offer-title" className="bg-white border border-gray-200 rounded-2xl w-full max-w-md p-5 md:p-8 relative shadow-2xl"
             >
               <button 
                 onClick={() => setShowPopup(false)}
@@ -476,7 +479,7 @@ export default function App() {
               </button>
               
               <div className="text-center mt-1 md:mt-2">
-                <h3 className="text-xl md:text-3xl font-bold text-gray-900 mb-2 md:mb-4 leading-tight">🔥 Espere! Oferta Especial Para Você</h3>
+                <h3 id="special-offer-title" className="text-xl md:text-3xl font-bold text-gray-900 mb-2 md:mb-4 leading-tight">🔥 Espere! Oferta Especial Para Você</h3>
                 <p className="text-gray-600 text-sm md:text-base mb-4 md:mb-6 leading-relaxed">
                   Ao invés de levar apenas o Plano Básico, aproveite agora o <strong>Plano Completo</strong> com desconto exclusivo.
                 </p>
@@ -520,10 +523,9 @@ export default function App() {
                   </button>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
-      </AnimatePresence>
     </div>
   );
 }
