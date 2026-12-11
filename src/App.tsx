@@ -283,7 +283,7 @@ export default function App() {
               </div>
               <div className="mt-2.5 flex items-center justify-center gap-2">
                 <span className="text-red-600 line-through font-semibold text-base">R$ 33</span>
-                <span className="text-emerald-700 font-extrabold text-lg uppercase tracking-wide">GRÁTIS</span>
+                <span className="text-teal-800 font-extrabold text-lg uppercase tracking-wide">GRÁTIS</span>
               </div>
             </div>
 
@@ -305,7 +305,7 @@ export default function App() {
               </div>
               <div className="mt-2.5 flex items-center justify-center gap-2">
                 <span className="text-red-600 line-through font-semibold text-base">R$ 27</span>
-                <span className="text-emerald-700 font-extrabold text-lg uppercase tracking-wide">GRÁTIS</span>
+                <span className="text-teal-800 font-extrabold text-lg uppercase tracking-wide">GRÁTIS</span>
               </div>
             </div>
           </div>
