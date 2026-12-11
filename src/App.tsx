@@ -170,17 +170,17 @@ export default function App() {
 
       <main>
       {/* Hero Section */}
-      <Section className="pt-6 md:pt-12 pb-12 md:pb-16 text-center max-w-4xl mx-auto bg-transparent">
-        <h1 className="text-4xl md:text-7xl font-bold text-gray-900 mb-4 leading-tight tracking-tight px-2">
+      <Section className="!pt-4 md:!pt-12 !pb-10 md:!pb-16 text-center max-w-4xl mx-auto bg-transparent">
+        <h1 className="text-4xl md:text-7xl font-bold text-gray-900 mb-3 md:mb-4 leading-tight tracking-tight px-2">
           Todos os Filmes dos Trapalhões em um só lugar!
         </h1>
-        <p className="text-sm md:text-xl text-slate-500 mb-8 max-w-3xl mx-auto font-normal leading-relaxed">
+        <p className="text-sm md:text-xl text-slate-500 mb-4 md:mb-8 max-w-3xl mx-auto font-normal leading-relaxed">
           Tenha acesso a uma biblioteca completa com todos os filmes dos Trapalhões, sem anúncios e com acesso vitalício.
         </p>
-        <div className="flex justify-center mx-auto w-full max-w-2xl mb-12">
+        <div className="grid place-items-center mx-auto w-full max-w-2xl mb-7 md:mb-12">
           <img 
             alt="Os Trapalhões em uma TV de tubo cercada por cinco capas de filmes" 
-            className="w-full h-auto object-contain"
+            className="block w-full h-auto object-contain object-center"
             width={1600}
             height={1200} 
             fetchPriority="high"
@@ -200,7 +200,7 @@ export default function App() {
       <Section id="what-you-get" className="bg-gray-50">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10 md:mb-16">
-            <h2 className="text-2xl md:text-4xl font-bold text-gray-900">O que você vai receber</h2>
+            <h2 className="text-3xl md:text-5xl font-bold text-gray-900">O que você vai receber</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
             <FeatureCard 
@@ -230,7 +230,7 @@ export default function App() {
       {/* Preview Carousel (Marquee) */}
       <section ref={posterSection} id="preview-carousel" className="py-20 overflow-hidden w-full bg-white">
         <div className="w-full mx-auto">
-          <h2 className="text-2xl md:text-4xl font-bold mb-12 text-center text-gray-900 px-6">
+          <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center text-gray-900 px-6">
             Alguns filmes que você vai encontrar
           </h2>
           <div className="relative w-full flex overflow-hidden group">
@@ -262,7 +262,7 @@ export default function App() {
       <Section id="bonus-section" className="bg-white text-gray-900">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10 md:mb-16">
-            <h2 className="text-2xl md:text-4xl font-bold text-black">Bônus Exclusivos</h2>
+            <h2 className="text-3xl md:text-5xl font-bold text-black">Bônus Exclusivos</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16 max-w-3xl mx-auto">
             <div className="border border-gray-200 bg-white text-center p-5 rounded-2xl shadow-lg flex flex-col items-center transform transition-transform hover:-translate-y-2">
@@ -316,7 +316,7 @@ export default function App() {
       <Section id="offer-section" className="bg-gray-50 relative">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-10 md:mb-16">
-            <h2 className="text-2xl md:text-5xl font-bold text-gray-900">Escolha seu Plano</h2>
+            <h2 className="text-3xl md:text-6xl font-bold text-gray-900">Escolha seu Plano</h2>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-stretch">
@@ -432,7 +432,7 @@ export default function App() {
       <Section className="bg-gray-50 !pb-12">
         <div className="max-w-3xl mx-auto bg-white p-6 md:p-16 rounded-2xl text-center border border-gray-200 shadow-xl">
           <ShieldCheck size={40} className="text-blue-600 mx-auto mb-4 md:w-12 md:h-12" />
-          <h2 className="text-xl md:text-3xl font-bold mb-4 text-gray-900">Sua satisfação ou seu dinheiro de volta</h2>
+          <h2 className="text-2xl md:text-4xl font-bold mb-4 text-gray-900">Sua satisfação ou seu dinheiro de volta</h2>
           <p className="text-sm md:text-lg text-gray-600 font-normal leading-relaxed">
             Você tem 7 dias para testar todo o conteúdo. Se não gostar, devolvemos 100% do seu dinheiro. Sem perguntas.
           </p>
@@ -442,7 +442,7 @@ export default function App() {
       {/* FAQ Section */}
       <Section id="faq-section" className="bg-white !pt-12 !pb-2">
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-2xl md:text-4xl font-bold mb-12 text-center text-gray-900">Perguntas Frequentes</h2>
+          <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center text-gray-900">Perguntas Frequentes</h2>
           <div className="flex flex-col">
             {[
               { q: "Preciso pagar mensalidade?", a: "Não. O pagamento é único e garante acesso vitalício a toda a biblioteca." },
@@ -517,7 +517,7 @@ export default function App() {
                   </Button>
                   <button 
                     onClick={() => setShowPopup(false)} 
-                    className="w-full py-2 hover:bg-blue-50/50 text-blue-600 hover:text-blue-700 text-xs md:text-sm font-black uppercase tracking-wider transition-colors border border-blue-600 rounded-lg"
+                    className="w-full min-h-14 px-4 py-3 hover:bg-blue-50/50 text-blue-600 hover:text-blue-700 text-sm md:min-h-16 md:text-base font-black uppercase tracking-wider transition-colors border border-blue-600 rounded-lg"
                   >
                     Continuar com o Básico
                   </button>
