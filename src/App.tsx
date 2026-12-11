@@ -174,7 +174,7 @@ export default function App() {
         <h1 className="text-[39px] md:text-[76px] font-[750] text-gray-900 mb-3 md:mb-4 leading-tight tracking-tight px-2">
           Todos os Filmes dos Trapalhões em um só lugar!
         </h1>
-        <p className="text-sm md:text-xl text-slate-500 mb-4 md:mb-8 max-w-3xl mx-auto font-normal leading-relaxed">
+        <p className="text-base md:text-[22px] text-slate-500 mb-4 md:mb-8 max-w-3xl mx-auto font-medium leading-relaxed">
           Tenha acesso a uma biblioteca completa com todos os filmes dos Trapalhões, sem anúncios e com acesso vitalício.
         </p>
         <div className="grid place-items-center mx-auto w-full max-w-2xl mb-7 md:mb-12">
