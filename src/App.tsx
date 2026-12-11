@@ -92,6 +92,41 @@ const AccordionItem: React.FC<AccordionItemProps> = ({ question, answer }) => {
   );
 };
 
+function scrollToOffer() {
+  const offer = document.getElementById('offer-section');
+  if (!offer) return;
+  const start = window.scrollY;
+  const bannerHeight = document.getElementById('offer-banner')?.offsetHeight ?? 0;
+  const end = start + offer.getBoundingClientRect().top - bannerHeight;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.scrollTo(0, end);
+    return;
+  }
+
+  const duration = 1150;
+  const startedAt = performance.now();
+  const listeners = new AbortController();
+  let frame = 0;
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    listeners.abort();
+  };
+
+  for (const event of ['wheel', 'pointerdown', 'keydown']) {
+    window.addEventListener(event, stop, { passive: true, signal: listeners.signal });
+  }
+
+  function step(now: number) {
+    const progress = Math.min((now - startedAt) / duration, 1);
+    const eased = progress * progress * (3 - 2 * progress);
+    window.scrollTo(0, start + (end - start) * eased);
+    if (progress < 1) frame = requestAnimationFrame(step);
+    else stop();
+  }
+
+  frame = requestAnimationFrame(step);
+}
+
 // --- Main App ---
 
 export default function App() {
@@ -158,8 +193,8 @@ export default function App() {
     <div className="min-h-screen bg-white font-sans text-gray-900 overflow-x-hidden">
       
       {/* Sticky Header */}
-      <div className="sticky top-0 z-50 w-full bg-blue-600 py-2 px-4 shadow-md">
-        <p className="text-white text-center text-xs md:text-sm font-black tracking-wider uppercase flex items-center justify-center gap-2 flex-wrap">
+      <div id="offer-banner" className="sticky top-0 z-50 w-full bg-blue-600 py-2 px-4 shadow-md">
+        <p className="text-white text-center text-[13px] md:text-[15px] font-black tracking-wider uppercase flex items-center justify-center gap-2 whitespace-nowrap">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
@@ -190,7 +225,7 @@ export default function App() {
           />
         </div>
         <div>
-          <Button onClick={() => document.getElementById('offer-section')?.scrollIntoView({ behavior: 'smooth' })} className="min-h-16 w-full max-w-md text-lg md:min-h-[72px] md:text-xl">
+          <Button onClick={scrollToOffer} className="min-h-16 w-full max-w-md text-lg md:min-h-[72px] md:text-xl">
             QUERO MEU ACESSO AGORA
           </Button>
         </div>
